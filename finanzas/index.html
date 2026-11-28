@@ -490,17 +490,17 @@ const CAT_NAMES = Object.keys(CATEGORIES);
 
 const RULES = [
   ['Intereses y línea de crédito', /INTERES|SOBREGIRO|LINEA DE CRED|LIN\.? ?CRED|L\.?C\.? ?INT|USO LINEA|IMPUESTO.*TIMBRE|IMP\.? ?TIMBRE|TIMBRE Y ESTAMP|MORA\b|COBRANZA/],
-  ['Comisiones bancarias', /COMISION|MANTENCION|MANT\.? ?CTA|ADMINISTRACION CTA|ADM\.? ?CTA|CARGO POR|COSTO (DE )?MANT|SEGURO (DE )?FRAUDE|CHEQUERA|TALONARIO|CARGO FIJO|PLAN CTA|MEMBRESIA BANC|IVA COMIS|MULTA/],
+  ['Comisiones bancarias', /COMISION|MANTENCION|MANT\.? ?CTA|ADMINISTRACION CTA|ADM\.? ?CTA|CARGO POR|COSTO (DE )?MANT|SEGURO (DE )?FRAUDE|CHEQUERA|TALONARIO|CARGO FIJO|PLAN CTA|MEMBRESIA BANC|IVA COMIS|MULTA|SEGURO PROTECCION BANCARIA|CARGO SEGURO/],
   ['Ahorro e inversión', /FONDO MUTUO|FFMM|DEPOSITO A PLAZO|\bDAP\b|FINTUAL|RACIONAL|\bAPV\b|CUENTA (DE )?AHORRO|INVERSION|ACCIONES|CORREDORA/],
   ['Delivery y comida fuera', /RAPPI|PEDIDOS ?YA|UBER ?EATS|DIDI ?FOOD|JUSTO|CORNERSHOP|MC ?DONALD|BURGER|STARBUCKS|JUAN MAESTRO|DOMINO|PIZZA|SUSHI|RESTAURAN|RESTO\b|CAFE|CAFETERIA|DUNKIN|KFC|WENDY|DOGGIS|TELEPIZZA|PAPA ?JOHN|LITTLE CAESAR|NIU SUSHI|TARRAGONA|EMPANADA|FUENTE DE SODA|BAR\b|PUB\b|CERVECERIA/],
   ['Supermercado', /LIDER|JUMBO|UNIMARC|SANTA ISABEL|TOTTUS|ACUENTA|MAYORISTA ?10|\bALVI\b|SUPERMERC|EXPRESS DE LIDER|OK MARKET|OXXO|MINIMARKET|BOTILLERIA|VERDULERIA|CARNICERIA|PANADERIA|FERIA/],
-  ['Transporte', /\bUBER\b|UBER TRIP|CABIFY|\bDIDI\b|INDRIVE|\bBIP\b|METRO DE|RED MOVILIDAD|COPEC|SHELL|PETROBRAS|ARAMCO|\bENEX\b|AUTOPISTA|COSTANERA|VESPUCIO|AUTOP|\bTAG\b|ESTACIONAMIENTO|PARKING|TURBUS|PULLMAN|LATAM|SKY AIR|JETSMART|BENCINA|REVISION TECNICA|PERMISO CIRCULACION/],
+  ['Transporte', /\bUBER\b|UBER TRIP|CABIFY|\bDIDI\b|INDRIVE|\bBIP\b|METRO DE|RED MOVILIDAD|COPEC|SHELL|PETROBRAS|ARAMCO|\bENEX\b|AUTOPISTA|COSTANERA|VESPUCIO|AUTOP|\bTAG\b|ESTACIONAMIENTO|PARKING|TURBUS|PULLMAN|LATAM|SKY AIR|JETSMART|BENCINA|REVISION TECNICA|PERMISO CIRCULACION|CONCESIONARIA|RUTA DEL MAIPO|AUTOPISTA CENTRAL/],
   ['Suscripciones', /NETFLIX|SPOTIFY|DISNEY|\bHBO\b|\bMAX\b|PRIME VIDEO|AMAZON PRIME|PRIMEVIDEO|YOUTUBE|APPLE\.COM|ITUNES|ICLOUD|GOOGLE ?(ONE|PLAY|STORAGE)|MICROSOFT|XBOX GAME PASS|PLAYSTATION PLUS|ADOBE|CHATGPT|OPENAI|PARAMOUNT|STAR ?\+|CRUNCHYROLL|DEEZER|TIDAL|SMART ?FIT|SPORTLIFE|ENERGY GYM|PACIFIC FITNESS|GIMNASIO|\bGYM\b|DUOLINGO|CANVA|DROPBOX|LINKEDIN|PATREON|TWITCH|AUDIBLE|KINDLE|SUSCRIPCION|MEMBRESIA/],
-  ['Servicios básicos', /\bENEL\b|\bCGE\b|CHILQUINTA|SAESA|FRONTEL|AGUAS ANDINAS|AGUAS |ESVAL|ESSBIO|NUEVOSUR|METROGAS|LIPIGAS|ABASTIBLE|GASCO|GASVALPO|ENTEL|MOVISTAR|\bWOM\b|CLARO|\bVTR\b|\bGTD\b|MUNDO PACIFICO|DIRECTV|INTERNET|TELEFONIA/],
+  ['Servicios básicos', /\bENEL\b|\bCGE\b|CHILQUINTA|SAESA|FRONTEL|AGUAS ANDINAS|AGUAS |ESVAL|ESSBIO|NUEVOSUR|METROGAS|LIPIGAS|ABASTIBLE|GASCO|GASVALPO|ENTEL|MOVISTAR|\bWOM\b|CLARO|\bVTR\b|\bGTD\b|MUNDO PACIFICO|DIRECTV|TELEFONIA|SERVIPAG|RECAUDACION Y PAGOS DE SERVICIOS|PAGO DE CUENTAS/],
   ['Salud', /FARMACIA|CRUZ VERDE|SALCOBRAND|AHUMADA|DR\.? SIMI|CLINICA|ISAPRE|FONASA|COLMENA|CONSALUD|BANMEDICA|CRUZ BLANCA|NUEVA MASVIDA|VIDA TRES|DENTAL|MEDIC|LABORATORIO|INTEGRAMEDICA|REDSALUD|HOSPITAL|OPTICA|VETERINAR/],
   ['Vivienda', /ARRIENDO|DIVIDENDO|GASTOS? COMUN|HIPOTECARI|CONDOMINIO|COMUNIDAD EDIF|CONTRIBUCIONES/],
   ['Educación', /COLEGIO|UNIVERSIDAD|INSTITUTO|MATRICULA|ARANCEL|CURSO|ESCUELA|JARDIN INFANTIL|SALA CUNA|PREUNIVERSITARIO|LIBRERIA/],
-  ['Créditos y tarjetas', /PAGO (DE )?TARJETA|PAGO TC|PAGO T\.?C|PAG(O)? TARJ|CREDITO (DE )?CONSUMO|CUOTA CRED|PAGO CRED|AVANCE|CMR|PAGO CUOTA/],
+  ['Créditos y tarjetas', /PAGO (DE )?TARJETA|PAGO TC|PAGO T\.?C|PAG(O)? TARJ|CREDITO (DE )?CONSUMO|CUOTA CRED|PAGO CRED|AVANCE|CMR|PAGO CUOTA|PRESTAMO|TARJETA CMR/],
   ['Compras', /FALABELLA|RIPLEY|PARIS|LA POLAR|HITES|MERCADO ?LIBRE|MERCADOPAGO|AMAZON|ALIEXPRESS|SHEIN|TEMU|SODIMAC|\bEASY\b|H ?& ?M|ZARA|NIKE|ADIDAS|PC FACTORY|LIDER\.CL|ABCDIN|CORONA|DECATHLON|IKEA|MALL/],
   ['Entretención', /CINE|CINEMARK|HOYTS|CINEPLANET|PUNTOTICKET|TICKETMASTER|PASSLINE|STEAM|PLAYSTATION|NINTENDO|ENJOY|CASINO|DREAMS|KINO|POLLA|LOTERIA|APUESTA|BETANO|JUEGO/],
   ['Giros en efectivo', /GIRO|CAJERO|\bATM\b|REDBANC|RETIRO EFECTIVO/],
@@ -721,15 +721,46 @@ async function pdfLines(buf) {
   return lines;
 }
 
+// Completa fechas DD/MM con el año del período de la cartola (DESDE/HASTA) o, si no aparece, el año actual.
+function completeYears(lines) {
+  const full = [];
+  for (const l of lines) for (const c of l) {
+    const m = c.s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    if (m) full.push(new Date(+m[3], +m[2] - 1, +m[1]));
+  }
+  const now = new Date();
+  const start = full.length ? new Date(Math.min(...full)) : null;
+  const end = full.length ? new Date(Math.max(...full)) : null;
+  for (const l of lines) for (const c of l) {
+    const m = c.s.match(/^(\d{1,2})[\/\-.](\d{1,2})$/);
+    if (!m || +m[2] < 1 || +m[2] > 12 || +m[1] < 1 || +m[1] > 31) continue;
+    const mo = +m[2];
+    let y;
+    if (start) y = start.getFullYear() !== end.getFullYear() && mo >= start.getMonth() + 1 ? start.getFullYear() : end.getFullYear();
+    else { y = now.getFullYear(); if (mo > now.getMonth() + 1) y--; }
+    c.s = `${pad(m[1])}/${pad(mo)}/${y}`;
+  }
+}
+
 async function readPdfRows(buf) {
   const lines = await pdfLines(buf);
   if (!lines.length) throw new Error('el PDF no tiene texto (puede ser una imagen escaneada). Descarga la cartola en Excel o CSV.');
+  completeYears(lines);
   const texts = lines.map(l => l.map(c => c.s));
   const hi = detectHeader(texts);
   if (hi >= 0) {
     // Hay fila de títulos: cada celda va a la columna de título más cercana.
     const head = lines[hi];
     const cols = head.map(c => ({ name: c.s, a: c.x, b: c.x + c.w, mid: c.x + c.w / 2 }));
+    for (let k = hi + 1; k < Math.min(lines.length, hi + 3); k++) {
+      const l = lines[k];
+      if (l.some(c => isDateCell(c.s) || isMoneyCell(c.s)) || l.length > cols.length) break;
+      for (const c of l) {
+        const mid = c.x + c.w / 2;
+        let best = 0; cols.forEach((col, i) => { if (Math.abs(mid - col.mid) < Math.abs(mid - cols[best].mid)) best = i; });
+        cols[best].name += ' ' + c.s;
+      }
+    }
     const out = [cols.map(c => c.name)];
     for (const l of lines.slice(hi + 1)) {
       if (!l.some(c => isDateCell(c.s))) continue;
@@ -1056,7 +1087,7 @@ function analyze() {
     leaks.push({
       leak: per, sev: share > 0.08 ? 'high' : share > 0.04 ? 'med' : 'low', title: 'Delivery y comida fuera de casa',
       monthly: per, save: Math.max(0, per - deliv.filter(t => -t.amount <= ANT_LIMIT).reduce((s, t) => s - t.amount, 0) / nM) * 0.4,
-      detail: `${Math.round(deliv.length / nM)} pedidos/compras al mes, ${money(per)} mensual${income ? ` (${Math.round(share * 100)}% de tus ingresos)` : ''}. Ticket promedio ${money(total / deliv.length)}.`,
+      detail: `${Math.round(deliv.length / nM) === 1 ? '1 pedido o compra' : `${Math.round(deliv.length / nM)} pedidos o compras`} al mes, ${money(per)} mensual${income && share >= 0.01 ? ` (${Math.round(share * 100)}% de tus ingresos)` : ''}. Ticket promedio ${money(total / deliv.length)}.`,
       items: sumBy(deliv, t => t.merchant).slice(0, 5).map(([k, v]) => `${k}: ${money(v / nM)}/mes`),
       tip: 'Cocinar en tanda el domingo y limitar el delivery a 1–2 veces por semana suele recortar ~40% de este gasto. Las tarifas de envío y servicio encarecen cada pedido.',
     });
@@ -1148,6 +1179,28 @@ function analyze() {
       detail: `Pagas ${money(total / nM)} al mes a tarjetas de crédito; desde la cuenta corriente no se ve en qué se gastó.`,
       items: [],
       tip: 'Importa también el estado de cuenta de tu tarjeta (como otra cuenta) y marca acá estos pagos como "Excluir del análisis" para no contarlos dos veces.',
+    });
+  }
+
+  // 9b. Traspasos a otra cuenta (posiblemente propia): se cuentan como gasto hasta que se excluyan
+  const accts = new Map();
+  for (const t of all) {
+    if (!counts(t)) continue;
+    const m = norm(t.desc).match(/TRASPASO (?:A|DE) CUENTA:?\s*0*(\d{5,})/);
+    if (!m) continue;
+    const g = accts.get(m[1]) || { out: 0, inn: 0, n: 0 };
+    if (t.amount < 0) g.out -= t.amount; else g.inn += t.amount;
+    g.n++;
+    accts.set(m[1], g);
+  }
+  for (const [num, g] of accts) {
+    if (!g.out) continue;
+    leaks.push({
+      kind: 'note', sev: 'med', title: `Traspasos a la cuenta terminada en ${num.slice(-4)}`,
+      monthly: g.out / nM, save: 0,
+      detail: `Enviaste ${money(g.out)} a esa cuenta${g.inn ? ` y recibiste ${money(g.inn)} desde ella` : ''} (${g.n} traspasos). Hoy se cuentan como gasto e ingreso.`,
+      items: [],
+      tip: 'Si esa cuenta es tuya, ve a Movimientos y cambia uno de esos traspasos a "Excluir del análisis": la app lo aplica a todos y tus totales quedan reales.',
     });
   }
 
@@ -1324,7 +1377,7 @@ function renderLeaks() {
   $('#leakLbl').textContent = `Se te escapan cada mes · promedio de ${nM} ${nM === 1 ? 'mes' : 'meses'}`;
   $('#leakNote').innerHTML = bank ? `<b>${money(bank)}</b> de eso se va en el banco sin comprar nada.` : 'No estás pagando comisiones ni intereses al banco. Bien.';
   $('#deficit').classList.toggle('hidden', !deficit);
-  if (deficit) $('#deficit span').textContent = `Gastas ${money(deficit.monthly)} más de lo que ganas cada mes.`;
+  if (deficit) $('#deficit span').textContent = `Gastas ${money(deficit.monthly)} más de lo que ganas cada mes.${notes.some(n => n.title.startsWith('Traspasos a la cuenta')) ? ' Ojo: incluye traspasos entre cuentas (ver abajo).' : ''}`;
   $('#saveMonthly').textContent = `${money(monthly)}/mes`;
   $('#saveYearly').textContent = `${money(monthly * 12)} al año si atacas ${rows.length === 1 ? 'esta fuga' : `las ${rows.length} fugas`}${oneTime ? `, más ${money(oneTime)} por reclamar` : ''}.`;
 
