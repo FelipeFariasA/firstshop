@@ -226,14 +226,10 @@ tbody tr:hover td { background: var(--surface-2); }
 
 /* Import */
 .stack { display: flex; flex-direction: column; gap: 16px; }
-.drop { border: 2px dashed var(--rule); border-radius: var(--radius); padding: 28px 16px; text-align: center; background: var(--surface-2); }
+.drop { display: flex; flex-direction: column; align-items: center; border: 2px dashed var(--rule); border-radius: var(--radius); padding: 28px 16px; text-align: center; background: var(--surface-2); }
 .drop.over { border-color: var(--shell-2); }
 .drop p { margin: 0 0 10px; }
 textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, monospace; }
-details.paste summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; gap: 6px; align-items: center; }
-details.paste summary::-webkit-details-marker { display: none; }
-details.paste summary .chev { width: 18px; height: 18px; color: var(--ink-3); transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
-details.paste[open] summary .chev { transform: rotate(180deg); }
 html { scrollbar-color: var(--idle) var(--ground); }
 .demo-tag { font-size: 12px; font-weight: 700; color: #1b1300; background: var(--focus); border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
 .mapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
@@ -349,7 +345,7 @@ footer { color: var(--ink-3); font-size: 12px; padding: 28px 0 24px; text-align:
   <div id="emptyState" class="panel empty hidden">
     <svg class="spin idle"><use href="#i-leak"/></svg>
     <h2>Todavía no hay nada que medir</h2>
-    <p>Sube la cartola de tu cuenta corriente (Excel o CSV) y te mostramos cuánta plata se te escapa cada mes. También puedes probar con datos de ejemplo.</p>
+    <p>Sube la cartola de tu cuenta corriente (Excel, CSV o PDF) y te mostramos cuánta plata se te escapa cada mes. También puedes probar con datos de ejemplo.</p>
     <div class="row" style="justify-content:center">
       <button class="btn primary" type="button" data-goto="importar">Importar cartola</button>
       <button class="btn" type="button" id="demoBtn">Ver con datos de ejemplo</button>
@@ -421,19 +417,14 @@ footer { color: var(--ink-3); font-size: 12px; padding: 28px 0 24px; text-align:
     <div class="stack">
       <div class="panel pad">
         <h2>Sube tu cartola</h2>
-        <p class="sub">Descárgala desde la web de tu banco (Banco de Chile, Santander, BCI, BancoEstado, Scotiabank, Itaú y otros) en Excel o CSV. Puedes subir varias cuentas y meses; los movimientos repetidos se ignoran.</p>
+        <p class="sub">Descárgala desde la web de tu banco (Banco de Chile, Santander, BCI, BancoEstado, Scotiabank, Itaú y otros) en Excel (XLS o XLSX), CSV o PDF. Puedes subir varias cuentas y meses; los movimientos repetidos se ignoran.</p>
         <div class="drop" id="drop">
           <p><b>Arrastra aquí tu archivo</b> o</p>
+          <p class="small muted" style="margin:10px 0 0;order:3">CSV, XLS, XLSX o PDF</p>
           <span class="file-btn btn primary">Elegir archivo
-            <input type="file" id="fileInput" accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple aria-label="Elegir archivo de cartola">
+            <input type="file" id="fileInput" accept=".csv,.xls,.xlsx,.pdf,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf" multiple aria-label="Elegir archivo de cartola">
           </span>
         </div>
-        <details class="paste" id="pasteBox" style="margin-top:14px">
-          <summary>¿No puedes subir el archivo? Pega los movimientos <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-          <p class="sub" style="margin-top:8px">Abre la cartola en Excel o en la web del banco, selecciona la tabla con la fila de títulos (Fecha, Descripción, Cargos, Abonos), cópiala y pégala aquí.</p>
-          <textarea id="pasteText" rows="7" placeholder="Fecha	Descripción	Cargos	Abonos	Saldo&#10;01/10/2026	Remuneración	 	1.500.000	1.500.000&#10;03/10/2026	Comisión mantención	5.990	 	1.494.010"></textarea>
-          <div class="row" style="margin-top:8px"><button class="btn primary" type="button" id="pasteGo">Revisar movimientos pegados</button></div>
-        </details>
         <div id="importMsg"></div>
         <div id="mapperBox" class="hidden">
           <h2 style="margin-top:18px">Revisa las columnas</h2>
@@ -451,25 +442,6 @@ footer { color: var(--ink-3); font-size: 12px; padding: 28px 0 24px; text-align:
             <button class="btn primary" type="button" id="mConfirm">Importar movimientos</button>
             <button class="btn" type="button" id="mCancel">Cancelar</button>
           </div>
-        </div>
-      </div>
-      <div class="panel pad" id="syncCard">
-        <h2>Conexión automática con tu banco (Tupana)</h2>
-        <p class="sub">Trae tus movimientos directo desde el banco, sin descargar cartolas. El acceso es solo de lectura: nunca puede mover plata. Cada vez que abres la app se actualiza sola.</p>
-        <div id="syncUnavailable" class="msg info hidden">La conexión automática solo funciona al abrir la app desde su link de Claude. Aquí puedes seguir subiendo cartolas.</div>
-        <div id="syncBody">
-          <ol class="small muted" style="margin:0 0 12px;padding-left:18px">
-            <li>En <a href="https://www.tupana.ai" target="_blank" rel="noopener">Tupana</a>, conecta tu banco (Tupana Connect, opción Banco: banco, RUT y clave de internet).</li>
-            <li>Aquí, toca <b>Buscar mis cuentas</b>, elige la cuenta y toca <b>Sincronizar</b>.</li>
-          </ol>
-          <div class="row">
-            <button class="btn" type="button" id="syncLoad">Buscar mis cuentas</button>
-            <select class="field hidden" id="syncEntity" aria-label="Cuenta en Tupana"></select>
-            <label class="small muted row hidden" id="syncFromWrap">Desde <input type="date" id="syncFrom"></label>
-            <button class="btn primary hidden" type="button" id="syncGo">Sincronizar</button>
-            <button class="btn danger hidden" type="button" id="syncOff">Desconectar</button>
-          </div>
-          <div id="syncMsg"></div>
         </div>
       </div>
       <div class="panel pad">
@@ -540,13 +512,14 @@ const DISCRETIONARY = new Set(['Delivery y comida fuera', 'Compras', 'Entretenci
 
 /* ---------------- Estado ---------------- */
 const STORE_KEY = 'fugas-de-plata-v1';
-let state = { txs: [], userRules: {}, theme: null, tupana: null };
+let state = { txs: [], userRules: {}, theme: null };
 const ui = { tab: 'resumen', month: '', account: '', search: '', cat: '', type: '' };
 
 function load() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) state = Object.assign(state, JSON.parse(raw));
+    delete state.tupana;
   } catch (e) { /* almacenamiento no disponible */ }
 }
 function save() {
@@ -693,6 +666,115 @@ function guessMapping(header) {
   return map;
 }
 
+
+/* ---------------- Lectura de PDF ---------------- */
+const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pdfjsReady = null;
+function loadPdfjs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (!pdfjsReady) {
+    pdfjsReady = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = PDFJS_URL;
+      sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; resolve(window.pdfjsLib); };
+      sc.onerror = () => { pdfjsReady = null; reject(new Error('no se pudo cargar el lector de PDF. Revisa tu conexión o descarga la cartola en Excel o CSV.')); };
+      document.head.appendChild(sc);
+    });
+  }
+  return pdfjsReady;
+}
+
+const isDateCell = c => !!parseDate(c);
+const isMoneyCell = c => /\d/.test(c) && /^[\s$()+\-−]*[\d.,]+[\s$()+\-−]*$/.test(c) && !isDateCell(c);
+
+// Lee el texto de cada página, lo agrupa en líneas por altura y en celdas por separación horizontal.
+async function pdfLines(buf) {
+  const pdfjsLib = await loadPdfjs();
+  let pdf;
+  try { pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise; }
+  catch (e) { throw new Error(e && e.name === 'PasswordException' ? 'el PDF tiene clave. Descárgalo sin clave o en Excel/CSV.' : 'no pudimos abrir el PDF.'); }
+  const lines = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const page = await pdf.getPage(n);
+    const tc = await page.getTextContent();
+    const items = tc.items.filter(i => i.str && i.str.trim())
+      .map(i => ({ s: i.str.trim(), x: i.transform[4], y: i.transform[5], w: i.width || i.str.length * 4, h: Math.abs(i.transform[3]) || 8 }));
+    items.sort((a, b) => b.y - a.y || a.x - b.x);
+    const pageLines = [];
+    for (const it of items) {
+      const line = pageLines.find(l => Math.abs(l.y - it.y) <= Math.max(2, it.h * 0.4));
+      if (line) line.items.push(it); else pageLines.push({ y: it.y, items: [it] });
+    }
+    pageLines.sort((a, b) => b.y - a.y);
+    for (const l of pageLines) {
+      l.items.sort((a, b) => a.x - b.x);
+      const cells = [];
+      for (const it of l.items) {
+        const last = cells[cells.length - 1];
+        if (last && it.x - (last.x + last.w) < Math.max(4, it.h * 0.6)) { last.s += ' ' + it.s; last.w = it.x + it.w - last.x; }
+        else cells.push({ ...it });
+      }
+      lines.push(cells);
+    }
+  }
+  return lines;
+}
+
+async function readPdfRows(buf) {
+  const lines = await pdfLines(buf);
+  if (!lines.length) throw new Error('el PDF no tiene texto (puede ser una imagen escaneada). Descarga la cartola en Excel o CSV.');
+  const texts = lines.map(l => l.map(c => c.s));
+  const hi = detectHeader(texts);
+  if (hi >= 0) {
+    // Hay fila de títulos: cada celda va a la columna de título más cercana.
+    const head = lines[hi];
+    const cols = head.map(c => ({ name: c.s, a: c.x, b: c.x + c.w, mid: c.x + c.w / 2 }));
+    const out = [cols.map(c => c.name)];
+    for (const l of lines.slice(hi + 1)) {
+      if (!l.some(c => isDateCell(c.s))) continue;
+      const row = cols.map(() => '');
+      for (const c of l) {
+        const mid = c.x + c.w / 2, right = c.x + c.w;
+        let best = 0, bestD = Infinity;
+        cols.forEach((col, i) => {
+          const d = isMoneyCell(c.s) ? Math.min(Math.abs(right - col.b), Math.abs(mid - col.mid)) : (mid >= col.a - 4 && mid <= col.b + 4 ? 0 : Math.abs(mid - col.mid));
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        row[best] = row[best] ? row[best] + ' ' + c.s : c.s;
+      }
+      out.push(row);
+    }
+    if (out.length > 1) return out;
+  }
+  // Sin títulos: fecha al inicio, descripción en el medio, montos alineados a la derecha.
+  const dataLines = lines.filter(l => l.length >= 2 && isDateCell(l[0].s));
+  if (!dataLines.length) throw new Error('no encontramos movimientos con fecha en el PDF. Descarga la cartola en Excel o CSV.');
+  const rights = [];
+  for (const l of dataLines) for (const c of l.slice(1)) if (isMoneyCell(c.s)) rights.push(c.x + c.w);
+  rights.sort((a, b) => a - b);
+  const centers = [];
+  for (const r of rights) { const g = centers[centers.length - 1]; if (g && r - g.max < 18) { g.max = r; g.sum += r; g.n++; } else centers.push({ max: r, sum: r, n: 1 }); }
+  const amountCols = centers.map(g => g.sum / g.n);
+  const n = amountCols.length;
+  const names = n >= 3 ? ['Cargos', 'Abonos', ...Array.from({ length: n - 3 }, (_, i) => `Otro ${i + 1}`), 'Saldo'] : n === 2 ? ['Monto', 'Saldo'] : ['Monto'];
+  const out = [['Fecha', 'Descripción', ...names]];
+  for (const l of dataLines) {
+    const row = [l[0].s, '', ...amountCols.map(() => '')];
+    const desc = [];
+    for (const c of l.slice(1)) {
+      if (isMoneyCell(c.s) && amountCols.length) {
+        const r = c.x + c.w;
+        let best = 0; amountCols.forEach((x, i) => { if (Math.abs(r - x) < Math.abs(r - amountCols[best])) best = i; });
+        row[2 + best] = c.s;
+      } else desc.push(c.s);
+    }
+    row[1] = desc.join(' ');
+    out.push(row);
+  }
+  return out;
+}
+
 let pending = null; // { name, header, rows, map }
 
 async function handleFiles(files) {
@@ -700,8 +782,11 @@ async function handleFiles(files) {
   for (const file of files) {
     try {
       let rows;
-      if (/\.(xlsx|xls)$/i.test(file.name)) {
-        if (!window.XLSX) throw new Error('No se pudo cargar el lector de Excel. Revisa tu conexión o exporta la cartola como CSV.');
+      if (!/\.(csv|xlsx|xls|pdf)$/i.test(file.name)) throw new Error('formato no soportado. Sube la cartola en CSV, XLS, XLSX o PDF.');
+      if (/\.pdf$/i.test(file.name)) {
+        rows = await readPdfRows(await file.arrayBuffer());
+      } else if (/\.(xlsx|xls)$/i.test(file.name)) {
+        if (!window.XLSX) throw new Error('No se pudo cargar el lector de Excel. Revisa tu conexión o descarga la cartola en CSV.');
         const buf = await file.arrayBuffer();
         const wb = XLSX.read(buf, { type: 'array', cellDates: true });
         // Usa la hoja con más filas
@@ -738,7 +823,7 @@ function startMapping(name, rows) {
 function showMapper() {
   const { name, header, rows, map } = pending;
   $('#mapperBox').classList.remove('hidden');
-  $('#mapperFile').textContent = `Archivo: ${name} · ${rows.length} filas. Detectamos estas columnas; corrígelas si algo no calza.`;
+  $('#mapperFile').textContent = `Archivo: ${name} · ${rows.length} filas. Detectamos estas columnas; corrígelas si algo no calza.${/\.pdf$/i.test(name) ? ' En un PDF revisa bien cuál columna es cargo, cuál abono y cuál saldo.' : ''}`;
   const opts = sel => `<option value="-1">—</option>` + header.map((h, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(h || `Columna ${i + 1}`)}</option>`).join('');
   $('#mDate').innerHTML = opts(map.date);
   $('#mDesc').innerHTML = opts(map.desc);
@@ -1343,19 +1428,12 @@ const drop = $('#drop');
 drop.addEventListener('drop', e => handleFiles([...e.dataTransfer.files]));
 $('#fileInput').addEventListener('change', e => {
   const files = [...(e.target.files || [])];
-  if (!files.length) { $('#importMsg').innerHTML = '<div class="msg err">No se recibió ningún archivo. Si estás en el celular, prueba pegando los movimientos (más abajo).</div>'; return; }
+  if (!files.length) { $('#importMsg').innerHTML = '<div class="msg err">No se recibió ningún archivo. Vuelve a intentarlo eligiendo la cartola en CSV, XLS, XLSX o PDF.</div>'; return; }
   $('#importMsg').innerHTML = `<div class="msg ok">Leyendo ${esc(files[0].name)}…</div>`;
   handleFiles(files).finally(() => { e.target.value = ''; });
 });
-$('#pasteGo').addEventListener('click', () => {
-  const text = $('#pasteText').value.trim();
-  const msg = $('#importMsg');
-  if (!text) { msg.innerHTML = '<div class="msg err">Pega primero los movimientos en el cuadro.</div>'; return; }
-  try { msg.innerHTML = ''; startMapping('Movimientos pegados', parseCSV(text)); }
-  catch (err) { msg.innerHTML = `<div class="msg err">No pudimos leer lo pegado: ${esc(err.message)}</div>`; }
-});
 window.addEventListener('error', e => {
-  if (ui.tab === 'importar') $('#importMsg').innerHTML = `<div class="msg err">Error inesperado: ${esc(e.message)}. Prueba pegando los movimientos.</div>`;
+  if (ui.tab === 'importar') $('#importMsg').innerHTML = `<div class="msg err">Error inesperado: ${esc(e.message)}. Prueba con la cartola en otro formato (CSV o Excel).</div>`;
 });
 $('#mConfirm').addEventListener('click', confirmImport);
 $('#mCancel').addEventListener('click', () => { pending = null; $('#mapperBox').classList.add('hidden'); });
@@ -1364,7 +1442,7 @@ $('#demoBtn').addEventListener('click', loadDemo);
 $('#demoBtn2').addEventListener('click', loadDemo);
 $('#clearBtn').addEventListener('click', () => {
   if (!confirm('¿Borrar todos los movimientos y reglas guardadas en este dispositivo?')) return;
-  state.txs = []; state.userRules = {}; state.tupana = null; state.demo = false; save(); $('#syncEntity').innerHTML = ''; setSyncMsg(''); renderSync(); render();
+  state.txs = []; state.userRules = {}; state.demo = false; save(); render();
 });
 let downloadsApi = null;
 try { window.claude?.use?.('downloads').then(d => { downloadsApi = d; }).catch(() => {}); } catch (e) {}
@@ -1412,153 +1490,12 @@ $('#themeBtn').addEventListener('click', () => {
 });
 
 
-/* ---------------- Sincronización automática (Tupana) ---------------- */
-const TUPANA = 'Tupana';
-let mcpApi = null;
-let syncing = false;
-
-function tupanaPayload(res) {
-  let p = res && 'payload' in res ? res.payload : res;
-  if (p && typeof p === 'object' && typeof p.result === 'string') {
-    try { p = JSON.parse(p.result); } catch (e) { p = p.result; }
-  }
-  if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) {} }
-  return p;
-}
-
-function syncError(err) {
-  const code = err?.code;
-  const msgs = {
-    server_not_connected: 'No tienes Tupana conectado en Claude. Agrégalo en claude.ai → Configuración → Conectores y vuelve a intentar.',
-    needs_reauth: 'Tu conexión con Tupana expiró. Reconéctala en claude.ai → Configuración → Conectores.',
-    selection_required: 'Tienes más de una conexión de Tupana: elige cuál usar en el aviso de Claude y vuelve a intentar.',
-    not_in_manifest: 'No diste permiso a esta app para usar Tupana. Puedes activarlo en el menú Permisos de la página.',
-    approval_required: 'Esta app necesita tu aprobación para leer Tupana. Toca el botón de nuevo y acepta el permiso.',
-    blocked_by_policy: 'Tu organización bloquea este acceso a Tupana.',
-    server_unavailable: 'Tupana no respondió. Intenta de nuevo en unos minutos.',
-    tool_error: `Tupana respondió con un error: ${err?.message || 'sin detalle'}`,
-  };
-  return msgs[code] || `No se pudo conectar con Tupana (${code || err?.message || 'error'}).`;
-}
-
-function setSyncMsg(html, kind = 'ok') {
-  $('#syncMsg').innerHTML = html ? `<div class="msg ${kind}">${html}</div>` : '';
-}
-
-function renderSync() {
-  const t = state.tupana;
-  const hasEntities = $('#syncEntity').options.length > 0;
-  $('#syncEntity').classList.toggle('hidden', !hasEntities);
-  $('#syncFromWrap').classList.toggle('hidden', !hasEntities && !t);
-  $('#syncGo').classList.toggle('hidden', !hasEntities && !t);
-  $('#syncOff').classList.toggle('hidden', !t);
-  $('#syncLoad').textContent = hasEntities ? 'Actualizar lista' : 'Buscar mis cuentas';
-  if (!$('#syncFrom').value) {
-    const d = new Date(); d.setMonth(d.getMonth() - 6); d.setDate(1);
-    $('#syncFrom').value = d.toISOString().slice(0, 10);
-  }
-}
-
-async function loadEntities() {
-  if (!mcpApi) return;
-  $('#syncLoad').disabled = true;
-  setSyncMsg('Buscando tus cuentas en Tupana…');
-  try {
-    const p = tupanaPayload(await mcpApi.callTool(TUPANA, 'get_entity_info', { per_page: 100 }));
-    const list = Array.isArray(p?.results) ? p.results : [];
-    if (!list.length) { setSyncMsg('Tupana no tiene empresas ni cuentas asociadas a tu usuario. Primero conecta tu banco en Tupana.', 'err'); return; }
-    $('#syncEntity').innerHTML = list.map(e => `<option value="${esc(e.tax_id)}" data-name="${esc(e.name)}" ${state.tupana?.rut === e.tax_id ? 'selected' : ''}>${esc(e.name)} (${esc(e.tax_id)})</option>`).join('');
-    setSyncMsg(`Encontramos ${list.length} ${list.length === 1 ? 'cuenta' : 'cuentas'} en Tupana. Elige una y toca Sincronizar.`);
-  } catch (err) {
-    setSyncMsg(esc(syncError(err)), 'err');
-  } finally {
-    $('#syncLoad').disabled = false;
-    renderSync();
-  }
-}
-
-async function syncTupana({ auto = false } = {}) {
-  if (!mcpApi || syncing) return;
-  const opt = $('#syncEntity').selectedOptions[0];
-  const rut = opt ? opt.value : state.tupana?.rut;
-  const name = opt ? opt.dataset.name : state.tupana?.name;
-  if (!rut) { setSyncMsg('Primero toca Buscar mis cuentas y elige una.', 'err'); return; }
-  let from = $('#syncFrom').value;
-  if (auto && state.tupana?.lastSync) {
-    const d = new Date(state.tupana.lastSync); d.setDate(d.getDate() - 7);
-    from = d.toISOString().slice(0, 10);
-  }
-  syncing = true;
-  $('#syncGo').disabled = true;
-  setSyncMsg(auto ? 'Actualizando movimientos desde Tupana…' : 'Trayendo movimientos desde Tupana…');
-  try {
-    const existing = new Set(state.txs.map(t => t.id));
-    let page = 1, added = 0, read = 0, total = Infinity;
-    while (read < total && page <= 50) {
-      const p = tupanaPayload(await mcpApi.callTool(TUPANA, 'get_bank_movements', {
-        entity_rut: rut, date_from: from || null, page, per_page: 100,
-        fields: 'transaction_date,amount,description,bank,account_number',
-      }, { cache: false }));
-      const rows = Array.isArray(p?.results) ? p.results : [];
-      total = typeof p?.total === 'number' ? p.total : read + rows.length;
-      if (!rows.length) break;
-      read += rows.length;
-      for (const m of rows) {
-        const id = `tupana|${m.id}`;
-        const date = parseDate(m.transaction_date);
-        const amount = Number(m.amount);
-        const desc = String(m.description || '').trim() || 'Movimiento';
-        if (existing.has(id) || !date || !amount) continue;
-        existing.add(id);
-        const acct = String(m.account_number || '');
-        const account = `${m.bank || name}${acct ? ' ···' + acct.slice(-4) : ''}`;
-        if (state.demo) { state.txs = []; state.demo = false; existing.clear(); }
-        state.txs.push({ id, date, desc, amount, account, merchant: merchantKey(desc), category: categorize(desc, amount), source: 'tupana' });
-        added++;
-      }
-      page++;
-    }
-    state.tupana = { rut, name, lastSync: new Date().toISOString() };
-    save();
-    const when = new Date(state.tupana.lastSync).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' });
-    setSyncMsg(`Conectado a <b>${esc(name)}</b>. ${added ? `Se agregaron ${added} movimientos nuevos.` : 'No había movimientos nuevos.'} Última actualización: ${esc(when)}`);
-    render();
-  } catch (err) {
-    setSyncMsg(esc(syncError(err)), 'err');
-  } finally {
-    syncing = false;
-    $('#syncGo').disabled = false;
-    renderSync();
-  }
-}
-
-$('#syncLoad').addEventListener('click', loadEntities);
-$('#syncGo').addEventListener('click', () => syncTupana());
-$('#syncOff').addEventListener('click', () => {
-  if (!confirm('¿Dejar de sincronizar con Tupana? Los movimientos ya importados se mantienen.')) return;
-  state.tupana = null; save(); $('#syncEntity').innerHTML = ''; setSyncMsg(''); renderSync();
-});
-
-function initSync() {
-  renderSync();
-  if (state.tupana) setSyncMsg(`Conectado a <b>${esc(state.tupana.name)}</b>. Última actualización: ${esc(new Date(state.tupana.lastSync).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' }))}`);
-  let use = null;
-  try { use = window.claude?.use?.('mcp'); } catch (e) {}
-  if (!use) { $('#syncUnavailable').classList.remove('hidden'); $('#syncBody').classList.add('hidden'); return; }
-  use.then(api => {
-    if (!api) { $('#syncUnavailable').classList.remove('hidden'); $('#syncBody').classList.add('hidden'); return; }
-    mcpApi = api;
-    if (state.tupana) syncTupana({ auto: true }); // actualización automática al abrir
-  }).catch(() => { $('#syncUnavailable').classList.remove('hidden'); $('#syncBody').classList.add('hidden'); });
-}
-
 /* ---------------- Inicio ---------------- */
 load();
 applyTheme();
 let startTab = 'fugas';
 try { startTab = localStorage.getItem(STORE_KEY + '-tab') || 'fugas'; } catch (e) {}
 setTab(['resumen', 'fugas', 'movimientos', 'importar'].includes(startTab) ? startTab : 'fugas');
-initSync();
 
 // expuesto para pruebas
 window.__fugas = { parseAmount, parseDate, merchantKey, categorize, parseCSV, analyze };
